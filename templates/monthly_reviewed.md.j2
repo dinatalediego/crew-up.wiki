@@ -1,0 +1,60 @@
+{# templates/monthly_review.md.j2 #}
+# 📊 Revisión Mensual – {{ mes_nombre }} {{ año }}
+
+**Fecha de reunión:** {{ fecha }}  
+**Asistentes:** {{ asistentes | join(", ") }}  
+**Responsable de la reunión:** {{ responsable }}  
+
+---
+
+## 1. Estado de Lanzamiento
+- **Fase actual:** {{ lanzamiento.fase }}
+- **Hitos alcanzados:**
+{% for hito in lanzamiento.hitos %}
+  - {{ hito }}
+{% endfor %}
+- **Desvíos / Alertas:** {{ lanzamiento.desviaciones }}
+
+---
+
+## 2. Forecast de Facturación
+| Horizonte | Facturación Actual | Forecast         | Desviación (%) |
+|-----------|--------------------|------------------|----------------|
+| 3 Meses   | {{ forecast.facturacion.actual_3m }}  | {{ forecast.facturacion.valor_3m }}  | {{ forecast.facturacion.dev_3m }} |
+| 6 Meses   | {{ forecast.facturacion.actual_6m }}  | {{ forecast.facturacion.valor_6m }}  | {{ forecast.facturacion.dev_6m }} |
+| 1 Año     | {{ forecast.facturacion.actual_1y }}  | {{ forecast.facturacion.valor_1y }}  | {{ forecast.facturacion.dev_1y }} |
+
+---
+
+## 3. Forecast de Trabajo
+| Horizonte | % Completado Actual | Trabajo Estimado | Desviación (%) |
+|-----------|---------------------|------------------|----------------|
+| 3 Meses   | {{ forecast.trabajo.actual_3m }}    | {{ forecast.trabajo.valor_3m }}    | {{ forecast.trabajo.dev_3m }}    |
+| 6 Meses   | {{ forecast.trabajo.actual_6m }}    | {{ forecast.trabajo.valor_6m }}    | {{ forecast.trabajo.dev_6m }}    |
+| 1 Año     | {{ forecast.trabajo.actual_1y }}    | {{ forecast.trabajo.valor_1y }}    | {{ forecast.trabajo.dev_1y }}    |
+
+---
+
+## 4. Riesgos y Mitigaciones
+{% if riesgos %}
+| Riesgo               | Descripción                       | Mitigación                 |
+|----------------------|-----------------------------------|----------------------------|
+{% for r in riesgos %}
+| {{ r.titulo }}       | {{ r.descripcion }}               | {{ r.mitigacion }}         |
+{% endfor %}
+{% else %}
+_No se identificaron nuevos riesgos este mes._
+{% endif %}
+
+---
+
+## 5. Próximas Acciones
+| Acción                                 | Responsable | Fecha límite |
+|----------------------------------------|-------------|--------------|
+{% for a in acciones %}
+| {{ a.descripcion }} | {{ a.responsable }} | {{ a.fecha_limite }} |
+{% endfor %}
+
+---
+
+_Responsable de contenido: {{ responsable }}_  
