@@ -1,0 +1,32 @@
+name: 🛠️ Generar Bitácora Diaria
+
+on:
+  schedule:
+    - cron: '0 14 * * *'  # 07:00 Lima equivale a 12:00 UTC
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+
+      - name: Instalar dependencias
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generar plantillas
+        run: python scripts/generate.py
+
+      - name: Commit & Push cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "actions@github.com"
+          git add bitacora/
+          git commit -m "📝 Bitácora auto-generada `date +'%Y-%m-%d'`" || echo "No hay cambios"
+          git push

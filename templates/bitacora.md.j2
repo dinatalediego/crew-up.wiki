@@ -1,0 +1,22 @@
+# Bitácora – {{ fecha }}
+
+**Resumen ejecutivo**  
+- Avance general: {{ avance_general }}  
+- Desvío de cronograma: {{ desviacion }}
+
+**Log de actividades**  
+| Hora  | Área       | Actividad                                  |
+|-------|------------|--------------------------------------------|
+{% for item in log %}
+| {{ item.hora }} | {{ item.area }} | {{ item.actividad }} |
+{% endfor %}
+
+**Bloqueos / Dependencias**  
+{% for b in bloqueos %}
+- {{ b }}
+{% endfor %}
+
+**Próximos pasos CEO**  
+{% for paso in proximos %}
+- {{ paso.responsable }}: {{ paso.tarea }} ({{ paso.fecha }})
+{% endfor %}
