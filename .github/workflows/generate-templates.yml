@@ -3,9 +3,14 @@ name: 🛠️ Generar Bitácora Diaria
 on:
   schedule:
     - cron: '0 14 * * *'  # 07:00 Lima equivale a 12:00 UTC
+    # Revisión mensual (día 1, 07:00 Lima → 12:00 UTC)
+  # Bitácora diaria (07:00Lima → 12:00 UTC)
+    - cron: '0 15 * * *'
+    - cron: '0 12 1 * *'
 
 jobs:
   build:
+    name: Generar Bitácora Diaria
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
@@ -29,4 +34,20 @@ jobs:
           git config user.email "actions@github.com"
           git add bitacora/
           git commit -m "📝 Bitácora auto-generada `date +'%Y-%m-%d'`" || echo "No hay cambios"
+          git push
+  monthly:
+    name: Generar Revisión Mensual
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' && github.event.schedule == '0 12 1 * *'
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with: { python-version: '3.x' }
+      - run: pip install -r requirements.txt
+      - run: python scripts/generate_monthly.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "actions@github.com"
+          git add bitacora/revision_*.md
+          git commit -m "📝 Revisión Mensual auto-generada" || echo "No hay cambios"
           git push
